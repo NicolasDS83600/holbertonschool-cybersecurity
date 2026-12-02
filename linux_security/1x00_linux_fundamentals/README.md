@@ -36,8 +36,8 @@ Tasks 0 to 8 are practical exercises involving Linux commands and Bash
 scripts.
 
 | Task | Name | Description |
-| ----------- | ----------- |
-| 0 | Who Dis? | Create and execute a script remotely using SCP and SSH. 
+| ----------- | ----------- | ----------- |
+| 0 | Who Dis? | Create and execute a script remotely using SCP and SSH. |
 | 1 | The Needle in the Haystack | Find files using multiple criteria with find. |
 | 2 | Content Mining | Search for sensitive information inside files using grep. |
 | 3 | The Piping Logic | Process command output to identify file ownership statistics. |
@@ -52,7 +52,7 @@ scripts.
 The tasks 9 to 15 consist of theoretical questions to test understanding of Linux permissions and security concepts.
 
 | Task | Name | Description |
-| ----------- | ----------- |
+| ----------- | ----------- | ----------- |
 | 9 | The 777 Trap | Understand why giving everyone full permissions is a security risk. |
 | 10 | The Directory Execute Bit | Understand how execute permissions affect directory access. |
 | 11 | The Dangerous SUID | Understand the security risks of setting SUID on text editors. |
