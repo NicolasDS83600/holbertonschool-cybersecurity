@@ -1,2 +1,2 @@
 #!/bin/bash
-ps -eo pid,comm --sort=-%cpu --no-headers | head -1 | xargs
+ps -eo pid,pcpu,comm --sort=-pcpu --no-headers | head -1 | awk '{print $1, $3}'
