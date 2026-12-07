@@ -1,2 +1,2 @@
 #!/bin/bash
-ss -t4lnH | awk -F'[ :]+' '{print $5}' | sort -nu
+ss -lnt4H | awk '{print $4}' | cut -d':' -f2 | sort -n
