@@ -1,2 +1,2 @@
 #!/bin/bash
-ss -lnp sport = :$1 |awk -F'"' 'NR>1 {print $2}' | sort -u
+lsof -nPi :$1 -sTCP:LISTEN | awk 'NR>1 {print $1}' | sort -u
