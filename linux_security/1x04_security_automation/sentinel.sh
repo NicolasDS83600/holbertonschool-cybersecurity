@@ -37,8 +37,22 @@ check_services() {
     done
 }
 
+backups_dir="/var/backups/sentinel"
+
+check_integrity(){
+    for file in "${FILES_TO_WATCH[@]}"; do
+        if cmp -s <(md5sum < "$file" 2>/dev/null) <(md5sum < "$backups_dir/${file##*/}.gold"); then
+            echo "OK: $file integrity verified"
+        else
+            cp -p "$backups_dir/${file##*/}.gold" "$file"
+            echo "FIXED: Restored $file"
+        fi
+    done
+}
+
 echo "configuration loaded successfully."
 echo "monitoring services: ${SERVICES[*]}"
 echo "watching files: ${FILES_TO_WATCH[*]}"
 
 check_services
+check_integrity
