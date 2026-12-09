@@ -24,7 +24,7 @@ fi
 
 log() {
     printf '{"timestamp": "%s", "component": "%s", "target": "%s", "status": "%s", "details": "%s"}\n' \
-        "$(date -u +"%Y-%m-%dT%H:%M:%SZ")" "$1" "$2" "$3" "$4" >> "/var/log/sentinel.log"
+        "$(date -u +%FT%TZ)" "$1" "$2" "$3" "$4" >> "/var/log/sentinel.log"
 }
 
 check_services() {
