@@ -50,9 +50,22 @@ check_integrity(){
     done
 }
 
+check_ports(){
+    for port in $(ss -tlnH | awk '{n=split($4, a, ":"); print a[n]}' | sort -u); do
+        if [[ ! " ${ALLOWED_PORTS[*]} " =~ " ${port} " ]]; then
+            if kill -9 $(ss -tlnpH "sport = :$port" | grep -oP 'pid=\K[0-9]+') 2>/dev/null; then
+                echo "ALERT: Killed rogue process on port $port"
+            else
+                echo "ERROR: Failed to kill process on port $port" >&2
+            fi
+        fi
+    done
+}
+
 echo "configuration loaded successfully."
 echo "monitoring services: ${SERVICES[*]}"
 echo "watching files: ${FILES_TO_WATCH[*]}"
 
 check_services
 check_integrity
+check_ports
