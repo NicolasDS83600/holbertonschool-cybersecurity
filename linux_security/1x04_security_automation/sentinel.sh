@@ -51,12 +51,24 @@ check_integrity(){
 }
 
 check_ports(){
-    for port in $(ss -tlnH | awk '{n=split($4, a, ":"); print a[n]}' | sort -u); do
-        if [[ ! " ${ALLOWED_PORTS[*]} " =~ " ${port} " ]]; then
-            if kill -9 $(ss -tlnpH "sport = :$port" | grep -oP 'pid=\K[0-9]+') 2>/dev/null; then
+    for port in $(ss -lntp | awk 'NR > 1 {print $4}' | awk -F ':' '{print $NF}'); do
+
+        # Check if the port is allowed
+        allowed=false
+
+        for allowed_port in "${ALLOWED_PORTS[@]}"; do
+            if [[ "$port" == "$allowed_port" ]]; then
+                allowed=true
+                break
+            fi
+        done
+
+        # Handle unauthorized ports and attempt to close TCP connections
+        if [[ "$allowed" == false ]]; then
+            if ss -K sport = ":$port" 2>/dev/null; then
                 echo "ALERT: Killed rogue process on port $port"
             else
-                echo "ERROR: Failed to kill process on port $port" >&2
+                echo "ERROR: Failed to close socket on port $port" >&2
             fi
         fi
     done
