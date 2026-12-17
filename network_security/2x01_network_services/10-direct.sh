@@ -1,2 +1,2 @@
 #!/bin/bash
-dig @"$1" +short A $2
+dig @$1 +short A $2
